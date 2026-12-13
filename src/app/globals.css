@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/* Basarab's Dance palette — same tokens as the main website */
+@theme {
+  --color-gold: #c9a227;
+  --color-gold-light: #e8c16e;
+  --color-crimson: #d42b3a;
+  --color-crimson-light: #e84555;
+  --color-rose-brand: #c06080;
+  --color-teal-brand: #1b7fa0;
+  --color-brand-bg: #060606;
+  --color-brand-surface: #0e0e0e;
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  }
+  .font-nav {
+    font-family: var(--font-marcellus), 'Marcellus', Georgia, serif;
+  }
+  /* a dashed embroidery stitch, as on the website */
+  .stitch-line {
+    background-image: repeating-linear-gradient(90deg, rgba(201, 162, 39, 0.55) 0 9px, transparent 9px 16px);
+  }
+  .field-sizing-content {
+    field-sizing: content;
+  }
+}
+
+html {
+  background: #060606;
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: #060606;
+  color: #fff;
+}
+
+/* film grain: gives the black a woven, printed texture instead of flat digital black */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* the left rail breathes in the colour of the current step */
+.rail-glow {
+  background: radial-gradient(ellipse 80% 50% at 50% 55%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%);
+  transition: background 1s ease;
+}
+
+::selection {
+  background: rgba(201, 162, 39, 0.35);
+}
+
+input[type='number']::-webkit-inner-spin-button {
+  appearance: none;
+}
+
+:focus-visible {
+  outline: 1px solid rgba(232, 193, 110, 0.7);
+  outline-offset: 4px;
+}
+input:focus-visible,
+textarea:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
