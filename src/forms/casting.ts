@@ -49,6 +49,7 @@ export const casting: FormConfig = {
       fields: [
         {
           key: 'firstName',
+          personName: true,
           airtable: 'Prenume',
           type: 'text',
           required: true,
@@ -58,6 +59,7 @@ export const casting: FormConfig = {
         },
         {
           key: 'lastName',
+          personName: true,
           airtable: 'Nume',
           type: 'text',
           required: true,
@@ -226,7 +228,6 @@ export const casting: FormConfig = {
           airtable: 'Acord date',
           type: 'consent',
           required: true,
-          href: '/confidentialitate',
           label: {
             ro: 'Sunt de acord ca Basarab’s Dance să-mi prelucreze datele pentru casting, conform',
             ru: 'Я согласен(на) на обработку моих данных Basarab’s Dance для кастинга, согласно',
@@ -249,12 +250,38 @@ export const casting: FormConfig = {
       ru: 'Твоя заявка у нас. Ждём тебя 19 декабря 2026 года с 11:00 до 13:00 по адресу ул. Тигина 65. Детали также пришлём по SMS на {phone}.',
       en: 'Your sign-up has reached us. See you on 19 December 2026, 11:00–13:00, at Tighina St. 65. We will also text the details to {phone}.',
     },
+    textNoSms: {
+      ro: 'Înscrierea ta a ajuns la noi. Te așteptăm pe 19 decembrie 2026, între 11:00 și 13:00, pe str. Tighina 65. Îți scriem pe Instagram dacă se schimbă ceva.',
+      ru: 'Твоя заявка у нас. Ждём тебя 19 декабря 2026 года с 11:00 до 13:00 по адресу ул. Тигина 65. Если что-то изменится, напишем в Instagram.',
+      en: 'Your sign-up has reached us. See you on 19 December 2026, 11:00–13:00, at Tighina St. 65. We will message you on Instagram if anything changes.',
+    },
   },
 
   sms: {
     ro: "Salut, {firstName}! Multumim pentru inscrierea la castingul Basarab's Dance. Te asteptam pe 19.12.2026, 11:00-13:00, str. Tighina 65.",
     ru: "Привет, {firstName}! Спасибо за запись на кастинг Basarab's Dance. Ждём тебя 19.12.2026, 11:00-13:00, ул. Тигина 65.",
     en: "Hi {firstName}! Thanks for signing up for the Basarab's Dance casting. See you on 19.12.2026, 11:00-13:00, Tighina St. 65.",
+  },
+
+  statuses: ['Nou', 'Contactat', 'Invitat la casting', 'Acceptat', 'Respins'],
+
+  derivedColumns: [
+    { name: 'Nume complet', type: 'singleLineText' },
+    { name: 'Link Instagram', type: 'url' },
+  ],
+
+  privacy: {
+    retentionMonths: 12,
+    purpose: {
+      ro: 'Doar pentru organizarea castingului: ca să evaluăm înscrierile și să te contactăm prin SMS sau Instagram cu detaliile castingului și rezultatul lui.',
+      ru: 'Только для организации кастинга: чтобы рассмотреть заявки и связаться с тобой по SMS или в Instagram по поводу деталей и результатов кастинга.',
+      en: 'Only to run the casting: to review sign-ups and to contact you by SMS or Instagram about the casting details and its result.',
+    },
+    data: {
+      ro: 'Numele și prenumele, vârsta, numărul de telefon, numele de utilizator Instagram, experiența în dans (ani, stiluri, colective), regiunea în care locuiești, dacă ai transport personal și descrierea pe care o scrii despre tine.',
+      ru: 'Имя и фамилия, возраст, номер телефона, имя пользователя в Instagram, танцевальный опыт (годы, стили, коллективы), регион проживания, наличие личного транспорта и описание о себе.',
+      en: 'First and last name, age, phone number, Instagram username, dance experience (years, styles, groups), the region you live in, whether you have your own transport, and the description you write about yourself.',
+    },
   },
 
   derived: (v) => ({

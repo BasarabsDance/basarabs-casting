@@ -12,8 +12,8 @@ const cormorant = Cormorant_Garamond({
 const marcellus = Marcellus({ variable: '--font-marcellus', subsets: ['latin', 'latin-ext'], weight: '400' });
 
 export const metadata: Metadata = {
-  title: "Casting · Basarab's Dance",
-  description: "Înscrie-te la castingul Basarab's Dance.",
+  title: "Basarab's Dance",
+  description: "Înscrieri · Basarab's Dance",
   robots: { index: false, follow: false },
 };
 

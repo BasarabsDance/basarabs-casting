@@ -5,6 +5,4 @@ export const SITE = {
   website: '',
   /** shown in the privacy policy */
   contactEmail: 'basarabsdance@gmail.com',
-  /** how long casting data is kept, in months */
-  retentionMonths: 12,
 };

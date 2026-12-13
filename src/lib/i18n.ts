@@ -27,6 +27,7 @@ const UI = {
   tooLong: { ro: 'Prea lung (maxim {n} caractere).', ru: 'Слишком длинно (максимум {n} символов).', en: 'Too long (at most {n} characters).' },
   numberRange: { ro: 'Introdu un număr între {min} și {max}.', ru: 'Введи число от {min} до {max}.', en: 'Enter a number between {min} and {max}.' },
   phoneInvalid: { ro: 'Numărul nu pare corect. Ex: +373 69 123 456', ru: 'Номер выглядит неверно. Напр.: +373 69 123 456', en: 'That number does not look right. E.g. +373 69 123 456' },
+  nameInvalid: { ro: 'Doar litere, spații și cratimă.', ru: 'Только буквы, пробелы и дефис.', en: 'Letters, spaces and hyphens only.' },
   igInvalid: { ro: 'Doar litere, cifre, punct și _ (fără spații).', ru: 'Только буквы, цифры, точка и _ (без пробелов).', en: 'Only letters, digits, dot and _ (no spaces).' },
   errorTitle: { ro: 'Nu am reușit să trimitem', ru: 'Не удалось отправить', en: 'We could not send it' },
   errorText: {
@@ -34,6 +35,19 @@ const UI = {
     ru: 'Твои ответы сохранены на этом телефоне. Проверь интернет и попробуй ещё раз.',
     en: 'Your answers are saved on this phone. Check your connection and try again.',
   },
+  busyTitle: { ro: 'Prea multe înscrieri deodată', ru: 'Слишком много заявок сразу', en: 'Too many sign-ups at once' },
+  busyText: {
+    ro: 'Răspunsurile tale sunt salvate. Mai încearcă peste un minut.',
+    ru: 'Твои ответы сохранены. Попробуй ещё раз через минуту.',
+    en: 'Your answers are saved. Please try again in a minute.',
+  },
+  fatalText: {
+    ro: 'Ceva nu a mers din partea noastră. Răspunsurile tale sunt salvate; scrie-ne pe Instagram și te înscriem noi.',
+    ru: 'Что-то пошло не так с нашей стороны. Твои ответы сохранены; напиши нам в Instagram, и мы тебя запишем.',
+    en: 'Something went wrong on our side. Your answers are saved; write to us on Instagram and we will sign you up.',
+  },
+  editAnswers: { ro: 'Vezi răspunsurile', ru: 'Посмотреть ответы', en: 'Review answers' },
+  retrying: { ro: 'Reîncercăm automat când revine internetul.', ru: 'Повторим автоматически, когда появится интернет.', en: 'We will retry automatically when you are back online.' },
   retry: { ro: 'Încearcă din nou', ru: 'Попробовать снова', en: 'Try again' },
   resumed: { ro: 'Am păstrat ce ai completat data trecută.', ru: 'Мы сохранили то, что ты заполнил(а) в прошлый раз.', en: 'We kept what you filled in last time.' },
   resume: { ro: 'Continuă înscrierea', ru: 'Продолжить запись', en: 'Continue sign-up' },

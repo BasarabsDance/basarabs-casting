@@ -7,27 +7,29 @@ import { Diamond } from './Ornaments';
 interface FieldProps {
   field: Field;
   value: Values[string] | undefined;
-  error?: string;
+  error?: string | null;
   locale: Locale;
   accent: string;
   autoFocus?: boolean;
+  /** where the consent checkbox links to */
+  privacyHref: string;
   onChange: (v: Values[string]) => void;
-  onBlur?: () => void;
 }
 
-function Label({ field, locale, htmlFor }: { field: Field; locale: Locale; htmlFor?: string }) {
-  const Tag = htmlFor ? 'label' : 'span';
+const labelClass = 'mb-3 flex items-baseline gap-3 font-nav text-[0.7rem] uppercase tracking-[0.28em] text-white/55';
+
+function LabelText({ field, locale }: { field: Field; locale: Locale }) {
   return (
-    <Tag htmlFor={htmlFor} className="mb-3 flex items-baseline gap-3 font-nav text-[0.7rem] uppercase tracking-[0.28em] text-white/55">
+    <>
       {field.label[locale]}
       {!field.required && field.type !== 'consent' && (
-        <span className="normal-case tracking-normal text-white/25 font-sans text-xs">· {t('optional', locale)}</span>
+        <span className="font-sans text-xs normal-case tracking-normal text-white/25">· {t('optional', locale)}</span>
       )}
-    </Tag>
+    </>
   );
 }
 
-function ErrorLine({ id, error }: { id: string; error?: string }) {
+function ErrorLine({ id, error }: { id: string; error?: string | null }) {
   return (
     <AnimatePresence initial={false}>
       {error && (
@@ -51,7 +53,7 @@ const inputBase =
   'w-full bg-transparent border-0 border-b border-white/15 px-0 pb-3 pt-1 text-xl sm:text-2xl text-white placeholder:text-white/20 ' +
   'outline-none transition-colors duration-300 focus:border-transparent rounded-none';
 
-/** underline that "stitches" in gold on focus */
+/** underline that "stitches" in the step's colour on focus */
 function Underline({ accent }: { accent: string }) {
   return (
     <span
@@ -62,7 +64,7 @@ function Underline({ accent }: { accent: string }) {
   );
 }
 
-export function FieldInput({ field, value, error, locale, accent, autoFocus, onChange, onBlur }: FieldProps) {
+export function FieldInput({ field, value, error, locale, accent, autoFocus, privacyHref, onChange }: FieldProps) {
   const id = `f-${field.key}`;
   const errId = `${id}-err`;
   const hintId = `${id}-hint`;
@@ -74,7 +76,6 @@ export function FieldInput({ field, value, error, locale, accent, autoFocus, onC
     autoFocus,
     'aria-invalid': !!error || undefined,
     'aria-describedby': describedBy,
-    onBlur,
   };
 
   const hint = field.hint && (
@@ -90,9 +91,11 @@ export function FieldInput({ field, value, error, locale, accent, autoFocus, onC
     case 'number':
       return (
         <div>
-          <Label field={field} locale={locale} htmlFor={id} />
+          <label htmlFor={id} className={labelClass}>
+            <LabelText field={field} locale={locale} />
+          </label>
           <div className={`relative flex items-end gap-2 ${field.type === 'number' ? 'max-w-[14rem]' : ''}`}>
-            {field.type === 'instagram' && <span className="pb-3 text-xl sm:text-2xl text-white/30">@</span>}
+            {field.type === 'instagram' && <span className="pb-3 text-xl text-white/30 sm:text-2xl">@</span>}
             <div className="relative flex-1">
               <input
                 {...common}
@@ -103,13 +106,18 @@ export function FieldInput({ field, value, error, locale, accent, autoFocus, onC
                 onChange={(e) => onChange(field.type === 'instagram' ? e.target.value.replace(/^@/, '') : e.target.value)}
                 {...(field.type === 'phone' && { type: 'tel', inputMode: 'tel', autoComplete: 'tel' })}
                 {...(field.type === 'number' && { inputMode: 'numeric', pattern: '[0-9]*', autoComplete: 'off' })}
-                {...(field.type === 'instagram' && { autoCapitalize: 'none', autoCorrect: 'off', spellCheck: false, autoComplete: 'off' })}
+                {...(field.type === 'instagram' && {
+                  autoCapitalize: 'none',
+                  autoCorrect: 'off',
+                  spellCheck: false,
+                  autoComplete: 'off',
+                })}
                 {...(field.type === 'text' && { autoComplete: field.autoComplete ?? 'off' })}
               />
               <Underline accent={accent} />
             </div>
             {field.type === 'number' && field.suffix && (
-              <span className="pb-3 font-display italic text-xl text-white/35">{field.suffix[locale]}</span>
+              <span className="pb-3 font-display text-xl italic text-white/35">{field.suffix[locale]}</span>
             )}
           </div>
           {hint}
@@ -120,7 +128,9 @@ export function FieldInput({ field, value, error, locale, accent, autoFocus, onC
     case 'textarea':
       return (
         <div>
-          <Label field={field} locale={locale} htmlFor={id} />
+          <label htmlFor={id} className={labelClass}>
+            <LabelText field={field} locale={locale} />
+          </label>
           <div className="relative">
             <textarea
               {...common}
@@ -129,7 +139,7 @@ export function FieldInput({ field, value, error, locale, accent, autoFocus, onC
               maxLength={field.maxLength}
               placeholder={field.placeholder?.[locale]}
               onChange={(e) => onChange(e.target.value)}
-              className={`peer ${inputBase} resize-none text-lg sm:text-xl leading-relaxed field-sizing-content min-h-28`}
+              className={`peer ${inputBase} field-sizing-content min-h-28 resize-none text-lg leading-relaxed sm:text-xl`}
             />
             <Underline accent={accent} />
           </div>
@@ -146,9 +156,10 @@ export function FieldInput({ field, value, error, locale, accent, autoFocus, onC
     case 'chips': {
       const selected = Array.isArray(value) ? value : [];
       return (
-        <fieldset aria-describedby={describedBy}>
-          <legend className="contents">
-            <Label field={field} locale={locale} />
+        // tabIndex -1: the form moves focus here when this is the first field with an error
+        <fieldset id={id} tabIndex={-1} aria-describedby={describedBy} aria-invalid={!!error || undefined} className="outline-none">
+          <legend className={labelClass}>
+            <LabelText field={field} locale={locale} />
           </legend>
           <div className="flex flex-wrap gap-2.5">
             {field.options.map((o) => {
@@ -180,29 +191,33 @@ export function FieldInput({ field, value, error, locale, accent, autoFocus, onC
     }
 
     case 'yesno':
+      // native radios: arrow keys, one tab stop and the group name come for free
       return (
-        <fieldset aria-describedby={describedBy}>
-          <legend className="contents">
-            <Label field={field} locale={locale} />
+        <fieldset id={id} tabIndex={-1} aria-describedby={describedBy} aria-invalid={!!error || undefined} className="outline-none">
+          <legend className={labelClass}>
+            <LabelText field={field} locale={locale} />
           </legend>
-          <div role="radiogroup" className="grid grid-cols-2 gap-3 max-w-sm">
+          <div className="grid max-w-sm grid-cols-2 gap-3">
             {[true, false].map((opt) => {
               const on = value === opt;
               return (
-                <button
+                <label
                   key={String(opt)}
-                  type="button"
-                  role="radio"
-                  aria-checked={on}
-                  onClick={() => onChange(opt)}
-                  className={`relative flex items-center justify-center gap-3 border py-5 font-display text-2xl transition-all duration-300 ${
+                  className={`relative flex cursor-pointer items-center justify-center gap-3 border py-5 font-display text-2xl transition-all duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-gold-light/70 ${
                     on ? 'text-white' : 'border-white/12 text-white/50 hover:border-white/30 hover:text-white/85'
                   }`}
                   style={on ? { borderColor: accent, backgroundColor: `${accent}22` } : undefined}
                 >
+                  <input
+                    type="radio"
+                    name={field.key}
+                    className="sr-only"
+                    checked={on}
+                    onChange={() => onChange(opt)}
+                  />
                   {on && <Diamond size={7} color={accent} />}
                   {t(opt ? 'yes' : 'no', locale)}
-                </button>
+                </label>
               );
             })}
           </div>
@@ -214,40 +229,43 @@ export function FieldInput({ field, value, error, locale, accent, autoFocus, onC
       const on = value === true;
       return (
         <div>
-          <label htmlFor={id} className="flex cursor-pointer items-start gap-4 text-[0.95rem] leading-relaxed text-white/60">
-            <input
-              {...common}
-              type="checkbox"
-              className="peer sr-only"
-              checked={on}
-              onChange={(e) => onChange(e.target.checked)}
-            />
-            <span
-              aria-hidden
-              className="mt-1 grid h-5 w-5 shrink-0 place-items-center border transition-colors duration-300 peer-focus-visible:ring-2 peer-focus-visible:ring-gold/60"
-              style={{ borderColor: on ? accent : 'rgba(255,255,255,0.25)' }}
-            >
+          <div className="flex items-start gap-4 text-[0.95rem] leading-relaxed text-white/60">
+            <span className="relative mt-1 grid h-5 w-5 shrink-0 place-items-center">
+              <input
+                {...common}
+                type="checkbox"
+                className="peer absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                checked={on}
+                onChange={(e) => onChange(e.target.checked)}
+              />
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-0 border transition-colors duration-300 peer-focus-visible:ring-2 peer-focus-visible:ring-gold/60"
+                style={{ borderColor: on ? accent : 'rgba(255,255,255,0.25)' }}
+              />
               <motion.span
+                aria-hidden
                 initial={false}
                 animate={{ scale: on ? 1 : 0, rotate: on ? 45 : 0 }}
-                className="block h-2.5 w-2.5"
+                className="pointer-events-none block h-2.5 w-2.5"
                 style={{ backgroundColor: accent }}
               />
             </span>
             <span>
-              {field.label[locale]}{' '}
+              <label htmlFor={id} className="cursor-pointer">
+                {field.label[locale]}
+              </label>{' '}
               <a
-                href={`${field.href}?lang=${locale}`}
+                href={privacyHref}
                 target="_blank"
                 rel="noopener"
                 className="text-gold-light underline decoration-gold/40 underline-offset-4 hover:decoration-gold"
-                onClick={(e) => e.stopPropagation()}
               >
                 {field.linkText[locale]}
               </a>
               .
             </span>
-          </label>
+          </div>
           <ErrorLine id={errId} error={error} />
         </div>
       );

@@ -23,6 +23,7 @@ const V = { w: 120, h: 640, a: 34, b: 86 }; // vertical box + the two weaving co
 const H = { w: 640, h: 84, a: 30, b: 58 }; // horizontal box + the two weaving rows
 
 function points(n: number, vertical: boolean) {
+  if (n === 1) return [vertical ? { x: V.w / 2, y: V.h / 2 } : { x: H.w / 2, y: H.h / 2 }];
   return Array.from({ length: n }, (_, i) => {
     const odd = i % 2 === 1;
     if (vertical) return { x: odd ? V.b : V.a, y: 56 + (i * (V.h - 112)) / (n - 1) };
@@ -54,7 +55,7 @@ export function ThreadProgress({ steps, current, orientation, locale, onJump }: 
   const d = pathFor(pts, vertical);
   const reduced = useReducedMotion();
   const uid = useId().replace(/:/g, '');
-  const progress = Math.min(1, Math.max(0, current / (n - 1)));
+  const progress = n === 1 ? (current >= 1 ? 1 : 0) : Math.min(1, Math.max(0, current / (n - 1)));
   const size = vertical ? 58 : 34;
 
   return (
@@ -98,15 +99,15 @@ export function ThreadProgress({ steps, current, orientation, locale, onJump }: 
         const state = i < current ? 'done' : i === current ? 'current' : 'todo';
         const p = pts[i];
         const clickable = !!onJump && i < current;
+        const Tag = clickable ? 'button' : 'span';
         return (
-          <button
+          // finished steps are links back; the others are decoration
+          <Tag
             key={s.id}
-            type="button"
-            disabled={!clickable}
-            onClick={() => clickable && onJump?.(i)}
-            aria-label={s.title[locale]}
-            tabIndex={clickable ? 0 : -1}
-            className="absolute -translate-x-1/2 -translate-y-1/2 disabled:cursor-default"
+            {...(clickable
+              ? { type: 'button' as const, onClick: () => onJump?.(i), 'aria-label': s.title[locale] }
+              : { 'aria-hidden': true })}
+            className="absolute -translate-x-1/2 -translate-y-1/2"
             style={{ left: `${(p.x / box.w) * 100}%`, top: `${(p.y / box.h) * 100}%`, width: size, height: size }}
           >
             {state === 'current' && !reduced && (
@@ -136,7 +137,7 @@ export function ThreadProgress({ steps, current, orientation, locale, onJump }: 
                 }}
               />
             </motion.span>
-          </button>
+          </Tag>
         );
       })}
     </div>

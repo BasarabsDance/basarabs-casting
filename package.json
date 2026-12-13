@@ -2,12 +2,13 @@
   "name": "basarabs-casting",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "setup:airtable": "node --env-file=.env.local scripts/setup-airtable.mjs"
+    "setup:airtable": "node --env-file=.env.local scripts/setup-airtable.ts"
   },
   "dependencies": {
     "framer-motion": "^15.0.2",
@@ -24,5 +25,10 @@
     "@types/react-dom": "^19.3.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "^8.5.35"
+    }
   }
 }

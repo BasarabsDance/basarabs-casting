@@ -4,7 +4,13 @@ import { t } from './i18n';
 
 /* Shared by the browser (per step) and the server (whole form). */
 
+/** sms.md sends only to Moldovan numbers unless international SMS is enabled on the account */
+export const SMS_COUNTRY_PREFIX = '+373';
+
 const IG_RE = /^[a-z0-9._]{1,30}$/;
+const NAME_RE = /^\p{L}[\p{L}\p{M}'’ -]*$/u;
+// eslint-disable-next-line no-control-regex
+const CONTROL_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
 
 /** "https://www.instagram.com/Some.User/?hl=ro" | "@Some.User" -> "some.user" */
 export function normalizeInstagram(raw: string): string {
@@ -25,10 +31,16 @@ export function formatPhone(e164: string): string {
   return parsePhoneNumberFromString(e164)?.formatInternational() ?? e164;
 }
 
+/** removes invisible control characters; single-line fields also lose their line breaks */
+function cleanText(raw: string, multiline: boolean): string {
+  const s = raw.replace(CONTROL_RE, '');
+  return (multiline ? s.replace(/\r\n?/g, '\n') : s.replace(/[\r\n]+/g, ' ')).trim();
+}
+
 type FieldResult = { value: Values[string] | undefined; error: string | null };
 
 export function checkField(field: Field, raw: unknown, locale: Locale): FieldResult {
-  const str = typeof raw === 'string' ? raw.trim() : '';
+  const str = typeof raw === 'string' ? cleanText(raw, field.type === 'textarea') : '';
   const missing = t('required', locale);
 
   switch (field.type) {
@@ -39,6 +51,8 @@ export function checkField(field: Field, raw: unknown, locale: Locale): FieldRes
       if (str.length > max) return { value: str, error: t('tooLong', locale, { n: max }) };
       if (field.type === 'textarea' && field.minLength && str.length < field.minLength)
         return { value: str, error: t('tooShort', locale, { n: field.minLength }) };
+      if (field.type === 'text' && field.personName && !NAME_RE.test(str))
+        return { value: str, error: t('nameInvalid', locale) };
       return { value: str, error: null };
     }
     case 'number': {
@@ -62,7 +76,7 @@ export function checkField(field: Field, raw: unknown, locale: Locale): FieldRes
       const allowed = new Set(field.options.map((o) => o.value));
       const list = Array.isArray(raw) ? raw.filter((x): x is string => typeof x === 'string' && allowed.has(x)) : [];
       if (!list.length) return { value: undefined, error: field.required ? t('chooseOne', locale) : null };
-      return { value: list, error: null };
+      return { value: [...new Set(list)], error: null };
     }
     case 'yesno': {
       if (typeof raw !== 'boolean') return { value: undefined, error: field.required ? t('chooseYesNo', locale) : null };
@@ -95,4 +109,18 @@ export function checkForm(form: FormConfig, values: Record<string, unknown>, loc
     }
   }
   return { clean, errors };
+}
+
+/** the first phone field of a form: where the SMS goes */
+export function phoneFieldKey(form: FormConfig): string | undefined {
+  return form.steps.flatMap((s) => s.fields).find((f) => f.type === 'phone')?.key;
+}
+
+/** the answers as {placeholder} values for the SMS and success texts */
+export function templateVars(values: Values, maxLength = 40): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(values)) {
+    if (typeof v === 'string') out[k] = v.slice(0, maxLength);
+  }
+  return out;
 }
