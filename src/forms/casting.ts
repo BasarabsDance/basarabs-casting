@@ -258,9 +258,9 @@ export const casting: FormConfig = {
   },
 
   sms: {
-    ro: "Salut, {firstName}! Multumim pentru inscrierea la castingul Basarab's Dance. Te asteptam pe 19.12.2026, 11:00-13:00, str. Tighina 65.",
-    ru: "Привет, {firstName}! Спасибо за запись на кастинг Basarab's Dance. Ждём тебя 19.12.2026, 11:00-13:00, ул. Тигина 65.",
-    en: "Hi {firstName}! Thanks for signing up for the Basarab's Dance casting. See you on 19.12.2026, 11:00-13:00, Tighina St. 65.",
+    ro: "Salut, {firstName}!\n\nÎți mulțumim pentru înscrierea la castingul Basarab's Dance.\n\nTe așteptăm pe 19.12.2026, la ora 10:45, str. Tighina 65. Te rugăm să ai haine de dans, pantofi și, desigur, buna dispoziție.\n\nPe curând!",
+    ru: "Привет, {firstName}!\n\nСпасибо за запись на кастинг Basarab's Dance.\n\nЖдём тебя 19.12.2026 в 10:45, ул. Тигина 65. Возьми одежду для танцев, обувь и, конечно, хорошее настроение.\n\nДо встречи!",
+    en: "Hi, {firstName}!\n\nThank you for signing up for the Basarab's Dance casting.\n\nWe'll see you on 19.12.2026 at 10:45, 65 Tighina St. Please bring dance clothes, shoes and, of course, a good mood.\n\nSee you soon!",
   },
 
   statuses: ['Nou', 'Contactat', 'Invitat la casting', 'Acceptat', 'Respins'],

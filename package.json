@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "setup:airtable": "node --env-file=.env.local scripts/setup-airtable.ts"
+    "setup:airtable": "node --env-file=.env.local scripts/setup-airtable.ts",
+    "sms:pending": "node --env-file=.env.local scripts/send-pending-sms.ts"
   },
   "dependencies": {
     "framer-motion": "^15.0.2",
