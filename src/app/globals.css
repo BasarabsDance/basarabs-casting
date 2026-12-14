@@ -10,15 +10,15 @@
   --color-teal-brand: #1b7fa0;
   --color-brand-bg: #060606;
   --color-brand-surface: #0e0e0e;
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-sans: 'Geist', system-ui, sans-serif;
 }
 
 @layer utilities {
   .font-display {
-    font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+    font-family: 'Cormorant Garamond', Georgia, serif;
   }
   .font-nav {
-    font-family: var(--font-marcellus), 'Marcellus', Georgia, serif;
+    font-family: 'Marcellus', Georgia, serif;
   }
   /* a dashed embroidery stitch, as on the website */
   .stitch-line {

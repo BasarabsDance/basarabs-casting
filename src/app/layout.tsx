@@ -1,15 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, Geist, Marcellus } from 'next/font/google';
+import './fonts.css';
 import './globals.css';
 
-const geist = Geist({ variable: '--font-geist-sans', subsets: ['latin', 'cyrillic'] });
-const cormorant = Cormorant_Garamond({
-  variable: '--font-cormorant',
-  subsets: ['latin', 'latin-ext', 'cyrillic'],
-  weight: ['300', '400', '500'],
-  style: ['normal', 'italic'],
-});
-const marcellus = Marcellus({ variable: '--font-marcellus', subsets: ['latin', 'latin-ext'], weight: '400' });
+/* Fonts are self-hosted from /public/fonts (see fonts.css): the build never depends on Google Fonts. */
+const PRELOAD = [
+  '/fonts/cormorant-normal-300-latin.woff2',
+  '/fonts/geist-normal-100-900-latin.woff2',
+  '/fonts/marcellus-normal-400-latin.woff2',
+];
 
 export const metadata: Metadata = {
   title: "Basarab's Dance",
@@ -26,9 +24,12 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ro">
-      <body className={`${geist.variable} ${cormorant.variable} ${marcellus.variable} font-sans antialiased`}>
-        {children}
-      </body>
+      <head>
+        {PRELOAD.map((href) => (
+          <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="anonymous" />
+        ))}
+      </head>
+      <body className="font-sans antialiased">{children}</body>
     </html>
   );
 }
