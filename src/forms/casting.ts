@@ -31,7 +31,7 @@ export const casting: FormConfig = {
       ru: 'Мы ищем тех, для кого танец — и корни, и сцена. Расскажи о себе, это займёт около трёх минут.',
       en: 'We are looking for people who feel dance both as a root and as a stage. Tell us who you are, it takes about three minutes.',
     },
-    details: { ro: '19.12.2026 · ora 10:45 · Str. Tighina 65', ru: '19.12.2026 · в 10:45 · ул. Тигина 65', en: '19.12.2026 · 10:45 · Tighina St. 65' },
+    details: { ro: '19.12.2026 · 11:00–13:00 · Str. Tighina 65', ru: '19.12.2026 · 11:00–13:00 · ул. Тигина 65', en: '19.12.2026 · 11:00–13:00 · Tighina St. 65' },
     cta: { ro: 'Începe înscrierea', ru: 'Начать запись', en: 'Start sign-up' },
     note: {
       ro: 'Răspunsurile se salvează pe telefonul tău până trimiți.',
@@ -246,14 +246,14 @@ export const casting: FormConfig = {
   success: {
     title: { ro: 'Mulțumim, {firstName}!', ru: 'Спасибо, {firstName}!', en: 'Thank you, {firstName}!' },
     text: {
-      ro: 'Înscrierea ta a ajuns la noi. Te așteptăm pe 19 decembrie 2026, la ora 10:45, pe str. Tighina 65. Îți trimitem detaliile și prin SMS la {phone}.',
-      ru: 'Твоя заявка у нас. Ждём тебя 19 декабря 2026 года в 10:45 по адресу ул. Тигина 65. Детали также пришлём по SMS на {phone}.',
-      en: 'Your sign-up has reached us. See you on 19 December 2026 at 10:45, at Tighina St. 65. We will also text the details to {phone}.',
+      ro: 'Înscrierea ta a ajuns la noi. Te așteptăm pe 19 decembrie 2026, între 11:00 și 13:00, pe str. Tighina 65. Îți trimitem detaliile și prin SMS la {phone}.',
+      ru: 'Твоя заявка у нас. Ждём тебя 19 декабря 2026 года с 11:00 до 13:00 по адресу ул. Тигина 65. Детали также пришлём по SMS на {phone}.',
+      en: 'Your sign-up has reached us. See you on 19 December 2026, 11:00–13:00, at Tighina St. 65. We will also text the details to {phone}.',
     },
     textNoSms: {
-      ro: 'Înscrierea ta a ajuns la noi. Te așteptăm pe 19 decembrie 2026, la ora 10:45, pe str. Tighina 65. Îți scriem pe Instagram dacă se schimbă ceva.',
-      ru: 'Твоя заявка у нас. Ждём тебя 19 декабря 2026 года в 10:45 по адресу ул. Тигина 65. Если что-то изменится, напишем в Instagram.',
-      en: 'Your sign-up has reached us. See you on 19 December 2026 at 10:45, at Tighina St. 65. We will message you on Instagram if anything changes.',
+      ro: 'Înscrierea ta a ajuns la noi. Te așteptăm pe 19 decembrie 2026, între 11:00 și 13:00, pe str. Tighina 65. Îți scriem pe Instagram dacă se schimbă ceva.',
+      ru: 'Твоя заявка у нас. Ждём тебя 19 декабря 2026 года с 11:00 до 13:00 по адресу ул. Тигина 65. Если что-то изменится, напишем в Instagram.',
+      en: 'Your sign-up has reached us. See you on 19 December 2026, 11:00–13:00, at Tighina St. 65. We will message you on Instagram if anything changes.',
     },
   },
 
